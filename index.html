@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MDBL-403 Lab</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE  everyday-academic: a lab's front door, confident but calm
+   IDEA   an agar plate and Gram stain: crystal violet bands, safranin accent, amber agar
+   PICTURE large petri dish with streaked colonies growing in, beside the lab's name
+   COLOUR white ground, crystal violet #34197a bands, safranin #d93a6f accent, agar amber #e8a93a
+   TYPE   Sora 700 display + Inter text
+   LAYOUT hero: name and intro left, plate right; stacks title, plate, text on phones */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0f0b1c);--ink:light-dark(#17121f,#ece8f6);--soft:light-dark(#5b5468,#b3abc6);--violet:light-dark(#34197a,#241256);--vtext:light-dark(#34197a,#c4b2ff);--pink:light-dark(#c42a5e,#ff7aa6);--amber:#e8a93a;--panel:light-dark(#f6f3fb,#1a1430);--line:light-dark(#e2dcee,#2e2648)}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:68px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
+img{max-width:100%;display:block}
+a{color:var(--vtext)}
+h1,h2,h3{font-family:Sora,Inter,sans-serif;line-height:1.08;letter-spacing:-.02em;margin:0;text-wrap:balance}
+h2{font-size:clamp(28px,3.4vw,40px);margin-bottom:14px}
+h3{font-size:19px;letter-spacing:-.01em}
+.wrap{max-width:1240px;margin:0 auto}
+.band{padding:clamp(36px,5vw,72px) max(5vw,16px)}
+.lead{font-size:17px;color:var(--soft);max-width:68ch;margin:0 0 28px}
+nav{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;align-items:center;gap:18px;padding:10px max(5vw,16px);overflow-x:auto}
+nav b{font-family:Sora,sans-serif;white-space:nowrap;color:var(--vtext)}
+nav .links{display:flex;gap:4px;margin-left:auto}
+nav .links a{flex:none;text-decoration:none;color:var(--ink);font-size:15px;padding:10px 10px;border-radius:8px;white-space:nowrap}
+nav .links a:hover,nav .links a:focus-visible{background:var(--panel);outline:none}
+.hero{background:var(--violet);color:#fff}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:clamp(24px,4vw,56px);align-items:center}
+.hero h1{font-size:clamp(36px,5.2vw,62px)}
+.hero .tag{font-size:17px;color:#e3dcff;margin:14px 0 22px}
+.hero p{color:#efeaff;max-width:62ch;margin:0 0 14px}
+.hero em{color:#ffd28a;font-style:normal}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(8em,1fr));gap:10px;margin-top:22px}
+.stats div{border-top:2px solid var(--amber);padding-top:8px}
+.stats strong{display:block;font:700 clamp(26px,3vw,34px)/1 Sora,sans-serif}
+.stats span{font-size:14px;color:#d9d0ff}
+.plate{aspect-ratio:1;width:100%;max-width:520px;justify-self:center}
+.plate img{width:100%;height:100%;object-fit:cover;border-radius:50%;border:10px solid rgba(255,255,255,.22);box-shadow:0 18px 40px rgba(10,4,40,.45)}
+.col{transform-origin:center;transform-box:fill-box;animation:grow .9s ease-out both}
+@keyframes grow{from{transform:scale(0);opacity:0}to{transform:scale(1);opacity:1}}
+@media(prefers-reduced-motion:reduce){.col{animation:none}html{scroll-behavior:auto}}
+.themes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.theme{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:20px}
+.theme h3{margin-bottom:8px}
+.theme p{margin:0;color:var(--soft);font-size:15.5px}
+.theme.next{background:var(--violet);color:#fff;border-color:var(--violet);grid-column:span 3;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:20px;align-items:center}
+.theme.next p{color:#ece6ff}
+.theme.next .pill{display:inline-block;background:var(--amber);color:#2a1a00;font-weight:600;font-size:13px;border-radius:99px;padding:3px 10px;margin-bottom:10px}
+.grid{display:grid;gap:18px}
+.fac{grid-template-columns:repeat(auto-fill,minmax(210px,1fr))}
+.card{background:var(--bg);border:1px solid var(--line);border-radius:14px;overflow:hidden;display:flex;flex-direction:column}
+.card img{width:100%;aspect-ratio:4/5;object-fit:cover;background:var(--panel)}
+.card .body{padding:14px 16px 18px}
+.card h3{font-size:18px}
+.role{color:var(--pink);font-weight:600;font-size:15px;margin:4px 0 6px}
+.card .aff{font-size:14px;color:var(--soft);margin:0 0 8px}
+.mail{font-size:14px;overflow-wrap:anywhere}
+.sub{font-size:20px;margin:40px 0 16px;font-family:Sora,sans-serif}
+.grad{grid-template-columns:repeat(auto-fill,minmax(300px,1fr))}
+.gcard{display:grid;grid-template-columns:112px minmax(0,1fr);gap:16px;align-items:start;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:14px}
+.gcard img{width:112px;height:136px;object-fit:cover;border-radius:10px}
+.gcard .kind{font-size:13px;font-weight:600;color:var(--vtext);background:color-mix(in srgb,var(--vtext) 12%,transparent);border-radius:99px;padding:2px 9px;display:inline-block;margin:6px 0 8px}
+.gcard p{margin:0;font-size:15px;line-height:1.5}
+.ug{display:flex;flex-wrap:wrap;gap:8px;list-style:none;padding:0;margin:0}
+.ug li{border:1px solid var(--line);border-radius:99px;padding:7px 14px;font-size:15px;background:var(--bg)}
+.alt{background:var(--panel)}
+.year{display:grid;grid-template-columns:110px minmax(0,1fr);gap:20px;border-top:2px solid var(--violet);padding:18px 0 8px}
+:root[data-theme=dark] .year{border-color:#5b44b0}
+.year>h3{font-size:34px;color:var(--vtext)}
+.year>h3 small{display:block;font:500 14px Inter,sans-serif;color:var(--soft);margin-top:4px;letter-spacing:0}
+.pubs{list-style:none;margin:0;padding:0;display:grid;gap:16px}
+.pubs li{padding-bottom:16px;border-bottom:1px solid var(--line)}
+.pubs li:last-child{border-bottom:0}
+.pubs .t{font-weight:600;font-size:16.5px;text-decoration:none;color:var(--ink)}
+.pubs .t:hover{color:var(--vtext);text-decoration:underline}
+.pubs .a{font-size:14.5px;color:var(--soft);margin:4px 0}
+.meta{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;font-size:14px}
+.meta .j{font-style:italic}
+.doi{font-family:ui-monospace,Menlo,monospace;font-size:13.5px;overflow-wrap:anywhere}
+.chip{font-size:13px;border-radius:99px;padding:2px 9px;background:color-mix(in srgb,var(--amber) 22%,transparent);white-space:nowrap}
+.projhead{display:flex;flex-wrap:wrap;gap:12px 28px;margin-bottom:22px}
+.projhead div{min-width:9em}
+.projhead strong{display:block;font:700 30px/1.1 Sora,sans-serif;color:var(--vtext);white-space:nowrap}
+.projhead span{font-size:14px;color:var(--soft)}
+.projects{display:grid;gap:12px}
+.proj{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px 20px;background:var(--bg);border:1px solid var(--line);border-left:5px solid var(--line);border-radius:12px;padding:16px 18px}
+.proj.run{border-left-color:var(--pink)}
+.proj.done{border-left-color:var(--amber)}
+.proj h3{font-size:17px;line-height:1.35;font-family:Inter,sans-serif;font-weight:600;letter-spacing:0}
+.proj p{margin:6px 0 0;font-size:14.5px;color:var(--soft)}
+.amt{text-align:right}
+.amt strong{display:block;font:700 20px Sora,sans-serif;white-space:nowrap}
+.st{display:inline-block;margin-top:6px;font-size:13px;font-weight:600;border-radius:99px;padding:3px 10px;white-space:nowrap}
+.run .st{background:color-mix(in srgb,var(--pink) 16%,transparent);color:var(--pink)}
+.done .st{background:color-mix(in srgb,var(--amber) 24%,transparent)}
+.join{background:var(--violet);color:#fff}
+.join .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,4vw,56px)}
+.join p{color:#ece6ff}
+.join ul{margin:0;padding-left:20px;color:#fff}
+.join li{margin-bottom:8px}
+.steps{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.18);border-radius:14px;padding:20px 22px}
+.steps h3{margin-bottom:12px}
+.steps ol{margin:0;padding-left:20px}
+.steps li{margin-bottom:10px;color:#f2eeff}
+.contact .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,4vw,56px)}
+.addr{font-size:18px;line-height:1.5;margin:0 0 10px}
+.mails{list-style:none;padding:0;margin:0;display:grid;gap:8px}
+.mails li{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:12px 14px;font-size:16px;overflow-wrap:anywhere}
+footer{border-top:1px solid var(--line);padding:22px max(5vw,16px);font-size:14px;color:var(--soft)}
+footer .wrap{display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-between}
+@media(max-width:900px){.themes{grid-template-columns:repeat(2,minmax(0,1fr))}.theme.next{grid-column:span 2;grid-template-columns:minmax(0,1fr)}}
+@media(max-width:700px){.hero .wrap,.join .wrap,.contact .wrap{grid-template-columns:minmax(0,1fr)}.plate{max-width:360px;order:-1}.year{grid-template-columns:minmax(0,1fr);gap:6px}.year>h3{font-size:28px}}
+@media(max-width:600px){.themes{grid-template-columns:minmax(0,1fr)}.theme.next{grid-column:auto}.proj{grid-template-columns:minmax(0,1fr)}.amt{text-align:left}.gcard{grid-template-columns:88px minmax(0,1fr)}.gcard img{width:88px;height:108px}nav b{display:none}nav .links{margin-left:0}}
+</style>
+</head>
+<body>
+<nav><div class="wrap"><b>MDBL-403</b><div class="links">
+<a href="#about">About</a><a href="#people">Members</a><a href="#publications">Publications</a><a href="#projects">Projects</a><a href="#join">Join</a><a href="#contact">Contact</a></div></div></nav>
+
+<header class="hero band" id="about"><div class="wrap">
+<div>
+<h1>Microbial Diversity &amp; Bioinformatics Laboratory</h1>
+<p class="tag">Department of Microbiology, Jashore University of Science and Technology · Room 403</p>
+<p>We trace microbes and their antimicrobial resistance genes across hospitals, farms, food and the environment using genomics, metagenomics and bioinformatics.</p>
+<p>Recent work includes the <em>first genomic report of the epidemic clade 2.5.6 <i>Acinetobacter baumannii</i></em> from Bangladeshi hospital surfaces, resistome mapping of integrated chicken–fish farms, and food-safety surveillance of yogurt, salads, eggs and street foods. Current theses track <i>Klebsiella pneumoniae</i> on hospital surfaces, mobile genetic elements carried from hospital wastewater into a river, ESBL-producing <i>E. coli</i> in poultry meat shops and Lumpy Skin Disease Virus in cattle.</p>
+<div class="stats" id="stats"></div>
+</div>
+<div class="plate"><img src="images/logo.jpg" alt="Microbial Diversity &amp; Bioinformatics Laboratory logo"></div>
+</div></header>
+
+<section class="band"><div class="wrap">
+<h2>What we work on</h2>
+<p class="lead">Six connected lines of research, from the hospital ward to the fish pond.</p>
+<div class="themes">
+<div class="theme"><h3>Hospital pathogen genomics</h3><p>Whole-genome sequencing of WHO critical-priority pathogens (<i>A. baumannii</i>, <i>P. aeruginosa</i>, <i>K. pneumoniae</i>) from environmental surfaces of tertiary-care hospitals: lineages, resistance genes, virulence and biofilm.</p></div>
+<div class="theme"><h3>One Health resistome</h3><p>Metagenomic profiling of resistance, virulence and heavy-metal genes in integrated poultry–fish farming and poultry environments, and how mobile genetic elements spread them.</p></div>
+<div class="theme"><h3>Wastewater and rivers</h3><p>Tracing antimicrobial resistance as it moves from hospital and household wastewater into river ecosystems through plasmids, integrons and transposons.</p></div>
+<div class="theme"><h3>Food microbiology and safety</h3><p>Microbial diversity, quality and multidrug-resistant pathogens in yogurt, ready-to-eat salad, eggs and mayonnaise, juices, bakery products and retail poultry meat.</p></div>
+<div class="theme"><h3>Phages and alternatives</h3><p>Isolating and genomically characterising bacteriophages, and testing phage therapy as an alternative to antibiotics in aquaculture and the food chain.</p></div>
+<div class="theme"><h3>Veterinary virology</h3><p>Molecular surveillance and geographical distribution of Lumpy Skin Disease Virus in cattle across southwestern Bangladesh.</p></div>
+</div>
+</div></section>
+
+<section class="band alt" id="people"><div class="wrap">
+<h2>Members</h2>
+<h3 class="sub" style="margin-top:6px">Faculty members</h3>
+<div class="grid fac" id="faculty"></div>
+<h3 class="sub">Current graduate students</h3>
+<div class="grid grad" id="grads"></div>
+<h3 class="sub">Current undergraduate students</h3>
+<ul class="ug" id="ug"></ul>
+</div></section>
+
+<section class="band" id="publications"><div class="wrap">
+<h2>Publications</h2>
+<p class="lead">Selected peer-reviewed articles and preprints, newest first. Full list on <a href="https://scholar.google.com/citations?hl=en&amp;user=ofB_JzgAAAAJ&amp;view_op=list_works&amp;sortby=pubdate">Google Scholar</a>.</p>
+<div id="pubs"></div>
+</div></section>
+
+<section class="band alt" id="projects"><div class="wrap">
+<h2>Projects investigated</h2>
+<p class="lead">Funded by the Ministry of Science and Technology, the University Grants Commission of Bangladesh and the JUST Research Cell.</p>
+<div class="projhead" id="projhead"></div>
+<div class="projects" id="projlist"></div>
+</div></section>
+
+<section class="band join" id="join"><div class="wrap">
+<div>
+<h2>Join the lab</h2>
+<p>We welcome motivated undergraduate and Master's students in Microbiology who want hands-on training in both the wet lab and the computer. Students in MDBL-403 learn to:</p>
+<ul>
+<li>isolate, identify and test pathogens for antimicrobial resistance and biofilm formation</li>
+<li>run PCR, gene sequencing and whole-genome and metagenomic analyses</li>
+<li>build bioinformatics pipelines for genome assembly, resistome and phylogenetic analysis</li>
+<li>work on One Health problems from hospitals, farms, food and the environment</li>
+</ul>
+</div>
+<div class="steps">
+<h3>How to apply</h3>
+<ol>
+<li>Complete your admission to the undergraduate or MS programme in the Department of Microbiology, Jashore University of Science and Technology.</li>
+<li>Email any of the faculty members below with a short CV, your academic record and the research area that interests you.</li>
+<li>Visit us in Room 403 to meet the team and discuss a thesis or project.</li>
+</ol>
+</div>
+</div></section>
+
+<section class="band contact" id="contact"><div class="wrap">
+<div>
+<h2>Contact</h2>
+<p class="addr">Room No. 403, 3rd Floor<br>Bangabandhu Sheikh Mujib Academic Building<br>Department of Microbiology<br>Jashore University of Science and Technology (JUST)<br>Jashore 7408, Bangladesh</p>
+</div>
+<div>
+<h3 style="margin-bottom:12px">Email</h3>
+<ul class="mails" id="mails"></ul>
+</div>
+</div></section>
+
+<footer><div class="wrap"><span>© 2026 Microbial Diversity &amp; Bioinformatics Laboratory (MDBL-403), JUST</span><span>Department of Microbiology, Jashore University of Science and Technology</span></div></footer>
+
+<script>
+{
+const AFF="Department of Microbiology, Jashore University of Science and Technology";
+const faculty=[
+["Md Tanvir Islam, PhD","Professor","mt.islam@just.edu.bd","tanvir","50% 35%"],
+["Ovinu Kibria Islam, PhD","Associate Professor","ovinu@just.edu.bd","ovinu","42% 30%"],
+["Nigar Sultana Meghla, PhD","Assistant Professor","nigar@just.edu.bd","nigar","45% 70%"],
+["Tanay Chakrovarty","Lecturer","t.chakrovarty@just.edu.bd","tanay","50% 25%"],
+["S. M. Kador","Lecturer","sm.kador@just.edu.bd","kador","50% 30%"]];
+const grads=[
+["Raf Son Jany Rafad","Thesis","Genomic characterization of <i>Klebsiella pneumoniae</i> from tertiary care hospital environmental surfaces in Bangladesh","rafad","50% 46%"],
+["Rokey Ahmed","Thesis","Mobile genetic elements as vehicles of antimicrobial resistance dissemination from hospital wastewater to a river","rokey","50% 20%"],
+["Rafi Hasnat Sarker","Thesis","Molecular characterization of multidrug-resistant ESBL-producing <i>Escherichia coli</i> isolated from poultry meat processing retail shops in Jashore and their biofilm formation profiling","rafi","50% 30%"],
+["Jotirmoy Roy","Thesis","Geographical distribution and molecular surveillance of Lumpy Skin Disease Virus in cattle from southwestern Bangladesh","jotirmoy","40% 30%"],
+["Md Sabuj Islam","Project","Comparative microbiological quality and environmental hygiene assessment of World Food Programme products and local bakery products","sabuj","50% 25%"],
+["Sanzida Sheemly","Project","Microbial quality assessment and pathogenic bacterial load evaluation of commercial and street-vended juices from Jashore, Bangladesh","sanzida","68% 35%"]];
+const ug=["Apurbo Mazumder","Md Warisur Rahman","Mim Monsur","Mir Md Nafiz Hassan","Musfikur Alam Muhit","Roksana Zaman Juli","Roudra Khisa","Sanzida Khatun","Sayda Jimi","Seba Roy Chowdhury","Shoeb Akter","Subrina Sultana Nowrin","Sumaiya Nusrat Trina","Taimim Sultana"];
+const S="https://scholar.google.com/citations?view_op=view_citation&hl=en&sortby=pubdate&";
+const pubs=[
+{y:2026,t:"First genomic report of epidemic super-lineage, clade 2.5.6 <i>Acinetobacter baumannii</i> from hospital environmental surfaces in Bangladesh",a:"T Chakrovarty, T Islam, MT Haque, R Miah, RSJ Rafad, IL Anu, MM Hasan, …",j:"Scientific Reports",d:"10.1038/s41598-026-65598-y"},
+{y:2026,t:"Occurrence and distribution of environmental <i>Pseudomonas aeruginosa</i> from hospitals in Bangladesh reveals diverse strain families, multidrug resistance, and biofilm formation",a:"SM Kador, T Chakrovarty, K Adil, MM Ahmed, MM Kobir, …",j:"Environmental Microbiology Reports 18 (4), e70391",d:"10.1111/1758-2229.70391",c:1},
+{y:2026,t:"Microbial diversity, functional genomics and antibiotic resistance in integrated chicken and fish farming systems of Bangladesh",a:"SM Kador, JF Shila, S Afrin, J Jannat, KT Islam, RN Rubaiyat, …",j:"PLOS ONE 21 (4), e0344367",d:"10.1371/journal.pone.0344367"},
+{y:2025,t:"Abundance and transmission of antibiotic resistance and virulence genes through mobile genetic elements in integrated chicken and fish farming system",a:"SM Kador, KT Islam, RN Rubaiyat, MIU Bhuiyan, T Chakrovarty, …",j:"Scientific Reports 15 (1), 20953",d:"10.1038/s41598-025-92921-w",c:22},
+{y:2025,t:"Metagenomic insights into microbial diversity and potential pathogenic transmission in poultry farm environments of Bangladesh",a:"A Yasmin, MS Rahman, SM Kador, MM Ahmed, MEK Moon, H Akhter, …",j:"BMC Microbiology 25 (1), 318",d:"10.1186/s12866-025-03970-0",c:14},
+{y:2025,t:"Microbial diversity, functional attributes, and nutritional proficiency of yogurts produced in Bangladesh",a:"MT Islam, MS Rahman, SR Chowdhury, T Chakrovarty, SM Kador, …",j:"Discover Food 5 (1), 28",d:"10.1007/s44187-025-00274-0",c:6},
+{y:2025,t:"Isolation, identification, and molecular characterization of multidrug-resistant <i>Salmonella</i> spp. from eggs and mayonnaise in Bangladesh: implications for food safety",a:"A Nandy, S Mazumdar, S Chowdhury, MR Amin, K Adil, PK Das, …",j:"Applied Food Research, 101545",d:"10.1016/j.afres.2025.101545",c:2},
+{y:2024,t:"Microbial diversity and quality of ready-to-eat salad: an underexplored area of local hotels",a:"T Chakrovarty, P Mondal, SM Kador, KT Islam, RN Rubaiyat, …",j:"Research Square (preprint)",d:"10.21203/rs.3.rs-4462232/v1",c:1},
+{y:2024,t:"Insights into the microbial diversity, functional attributes, and nutritional proficiency of yogurts cultivated in Bangladesh",a:"MS Rahman, SR Chowdhury, T Chakrovarty, SM Kador, MM Islam, …",j:"Preprint",u:S+"user=ofB_JzgAAAAJ&citation_for_view=ofB_JzgAAAAJ:qjMakFHDy7sC"},
+{y:2024,t:"Microbial compositions and nutritional properties of commercial and local yoghurts in Bangladesh",a:"MS Rahman, SR Chowdhury, T Chakrovarty, SM Kador, KT Islam, …",j:"Research Square (preprint)",d:"10.21203/rs.3.rs-3974848/v1"}];
+const projects=[
+["Impact of integrated fish farming with livestock on antimicrobial resistance in a pond environment of Khulna Division","Ministry of Science and Technology, special allocation","2019–20",250000,0],
+["Investigation of potential microbial hazards in fresh fish and development of a new eco-friendly method to retain the freshness of fish with extended shelf-life","Ministry of Science and Technology, Technology Innovation, Research and Development Program","2013–14",150000,0],
+["Genomic and expression analysis of heavy metals and antibiotic resistance genes in integrated fish farming systems in Bangladesh","Ministry of Science and Technology, special allocation","2019–20",250000,1],
+["Characterization of multidrug-resistant bacteria in the food chain of integrated poultry and fish farming, and remediation with phage therapy","Research Cell, Jashore University of Science and Technology","2022–23",250000,0],
+["Characterization of antibiotic-resistant <i>Streptococcus pneumoniae</i> isolated from common-cold affected children of different ages in Jashore, Bangladesh","University Grants Commission of Bangladesh","2018",250000,0],
+["Impact of the biofilm-related genes on the transmission of multidrug-resistant <i>Pseudomonas aeruginosa</i> strains in hospital settings in Bangladesh","University Grants Commission of Bangladesh","2022–23",300000,1],
+["Microbiome diversity, interaction, and ARGs profiling in integrated poultry and fish farming through high throughput sequencing (HTS) in Bangladesh","Research Cell, Jashore University of Science and Technology","2022–23",500000,1],
+["Genomic characterization of bacteriophages for application as alternatives to antibiotics in integrated fish farming","University Grants Commission of Bangladesh","2022–23",300000,1]];
+const tk=n=>{const s=String(n),l=s.slice(-3),r=s.slice(0,-3);return (r?r.replace(/\B(?=(\d{2})+(?!\d))/g,",")+",":"")+l+" Tk"};
+const $=id=>document.getElementById(id);
+$("faculty").innerHTML=faculty.map(f=>`<article class="card"><img src="images/${f[3]}.jpg" alt="${f[0]}" style="object-position:${f[4]}" loading="lazy"><div class="body"><h3>${f[0]}</h3><div class="role">${f[1]}</div><p class="aff">${AFF}</p><a class="mail" href="mailto:${f[2]}">${f[2]}</a></div></article>`).join("");
+$("grads").innerHTML=grads.map(g=>`<article class="gcard"><img src="images/${g[3]}.jpg" alt="${g[0]}" style="object-position:${g[4]}" loading="lazy"><div><h3>${g[0]}</h3><span class="kind">MS student · ${g[1]}</span><p>${g[2]}</p></div></article>`).join("");
+$("ug").innerHTML=ug.map(n=>`<li>${n}</li>`).join("");
+const years=[...new Set(pubs.map(p=>p.y))];
+$("pubs").innerHTML=years.map(y=>{const L=pubs.filter(p=>p.y===y);return `<div class="year"><h3>${y}<small>${L.length} paper${L.length>1?"s":""}</small></h3><ol class="pubs">${L.map(p=>{const url=p.d?"https://doi.org/"+p.d:p.u;return `<li><a class="t" href="${url}">${p.t}</a><div class="a">${p.a}</div><div class="meta"><span class="j">${p.j}</span>${p.d?`<a class="doi" href="https://doi.org/${p.d}">doi:${p.d}</a>`:`<span class="doi">DOI not yet assigned</span>`}${p.c?`<span class="chip">Cited by ${p.c}</span>`:""}</div></li>`}).join("")}</ol></div>`}).join("");
+const total=projects.reduce((s,p)=>s+p[3],0),run=projects.filter(p=>p[4]).length;
+$("projhead").innerHTML=`<div><strong>${projects.length}</strong><span>funded projects</span></div><div><strong>${run}</strong><span>running now</span></div><div><strong>${tk(total)}</strong><span>total grant support</span></div>`;
+const ord=[...projects].sort((a,b)=>b[4]-a[4]);
+$("projlist").innerHTML=ord.map(p=>`<article class="proj ${p[4]?"run":"done"}"><div><h3>${p[0]}</h3><p>${p[1]} · Fiscal year ${p[2]}</p></div><div class="amt"><strong>${tk(p[3])}</strong><span class="st">${p[4]?"Running":"Completed"}</span></div></article>`).join("");
+$("mails").innerHTML=faculty.map(f=>`<li><a href="mailto:${f[2]}">${f[2]}</a></li>`).join("");
+$("stats").innerHTML=[[faculty.length,"faculty"],[grads.length+ug.length,"students"],[pubs.length,"publications"],[projects.length,"funded projects"]].map(s=>`<div><strong>${s[0]}</strong><span>${s[1]}</span></div>`).join("");
+}
+</script>
+</body>
+</html>
