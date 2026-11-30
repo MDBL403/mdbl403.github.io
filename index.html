@@ -134,7 +134,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-betw
 <p>Recent work includes the <em>first genomic report of the epidemic clade 2.5.6 <i>Acinetobacter baumannii</i></em> from Bangladeshi hospital surfaces, resistome mapping of integrated chicken–fish farms, and food-safety surveillance of yogurt, salads, eggs and street foods. Current theses track <i>Klebsiella pneumoniae</i> on hospital surfaces, mobile genetic elements carried from hospital wastewater into a river, ESBL-producing <i>E. coli</i> in poultry meat shops and Lumpy Skin Disease Virus in cattle.</p>
 <div class="stats" id="stats"></div>
 </div>
-<div class="plate"><img src="images/logo.jpg" alt="Microbial Diversity &amp; Bioinformatics Laboratory logo"></div>
+<div class="plate"><img src="logo.jpg" alt="Microbial Diversity &amp; Bioinformatics Laboratory logo"></div>
 </div></header>
 
 <section class="band"><div class="wrap">
@@ -247,8 +247,8 @@ const projects=[
 ["Genomic characterization of bacteriophages for application as alternatives to antibiotics in integrated fish farming","University Grants Commission of Bangladesh","2022–23",300000,1]];
 const tk=n=>{const s=String(n),l=s.slice(-3),r=s.slice(0,-3);return (r?r.replace(/\B(?=(\d{2})+(?!\d))/g,",")+",":"")+l+" Tk"};
 const $=id=>document.getElementById(id);
-$("faculty").innerHTML=faculty.map(f=>`<article class="card"><img src="images/${f[3]}.jpg" alt="${f[0]}" style="object-position:${f[4]}" loading="lazy"><div class="body"><h3>${f[0]}</h3><div class="role">${f[1]}</div><p class="aff">${AFF}</p><a class="mail" href="mailto:${f[2]}">${f[2]}</a></div></article>`).join("");
-$("grads").innerHTML=grads.map(g=>`<article class="gcard"><img src="images/${g[3]}.jpg" alt="${g[0]}" style="object-position:${g[4]}" loading="lazy"><div><h3>${g[0]}</h3><span class="kind">MS student · ${g[1]}</span><p>${g[2]}</p></div></article>`).join("");
+$("faculty").innerHTML=faculty.map(f=>`<article class="card"><img src="${f[3]}.jpg" alt="${f[0]}" style="object-position:${f[4]}" loading="lazy"><div class="body"><h3>${f[0]}</h3><div class="role">${f[1]}</div><p class="aff">${AFF}</p><a class="mail" href="mailto:${f[2]}">${f[2]}</a></div></article>`).join("");
+$("grads").innerHTML=grads.map(g=>`<article class="gcard"><img src="${g[3]}.jpg" alt="${g[0]}" style="object-position:${g[4]}" loading="lazy"><div><h3>${g[0]}</h3><span class="kind">MS student · ${g[1]}</span><p>${g[2]}</p></div></article>`).join("");
 $("ug").innerHTML=ug.map(n=>`<li>${n}</li>`).join("");
 const years=[...new Set(pubs.map(p=>p.y))];
 $("pubs").innerHTML=years.map(y=>{const L=pubs.filter(p=>p.y===y);return `<div class="year"><h3>${y}<small>${L.length} paper${L.length>1?"s":""}</small></h3><ol class="pubs">${L.map(p=>{const url=p.d?"https://doi.org/"+p.d:p.u;return `<li><a class="t" href="${url}">${p.t}</a><div class="a">${p.a}</div><div class="meta"><span class="j">${p.j}</span>${p.d?`<a class="doi" href="https://doi.org/${p.d}">doi:${p.d}</a>`:`<span class="doi">DOI not yet assigned</span>`}${p.c?`<span class="chip">Cited by ${p.c}</span>`:""}</div></li>`}).join("")}</ol></div>`}).join("");
