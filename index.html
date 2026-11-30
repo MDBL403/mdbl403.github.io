@@ -197,7 +197,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-betw
 <section class="band contact" id="contact"><div class="wrap">
 <div>
 <h2>Contact</h2>
-<p class="addr">Room No. 403, 3rd Floor<br>Bangabandhu Sheikh Mujib Academic Building<br>Department of Microbiology<br>Jashore University of Science and Technology (JUST)<br>Jashore 7408, Bangladesh</p>
+<p class="addr">Room No. 403, 3rd Floor<br>Jatiya Kabi Kazi Nazrul Islam Academic Building<br>Department of Microbiology<br>Jashore University of Science and Technology (JUST)<br>Jashore 7408, Bangladesh</p>
 </div>
 <div>
 <h3 style="margin-bottom:12px">Email</h3>
@@ -257,7 +257,7 @@ $("projhead").innerHTML=`<div><strong>${projects.length}</strong><span>funded pr
 const ord=[...projects].sort((a,b)=>b[4]-a[4]);
 $("projlist").innerHTML=ord.map(p=>`<article class="proj ${p[4]?"run":"done"}"><div><h3>${p[0]}</h3><p>${p[1]} · Fiscal year ${p[2]}</p></div><div class="amt"><strong>${tk(p[3])}</strong><span class="st">${p[4]?"Running":"Completed"}</span></div></article>`).join("");
 $("mails").innerHTML=faculty.map(f=>`<li><a href="mailto:${f[2]}">${f[2]}</a></li>`).join("");
-$("stats").innerHTML=[[faculty.length,"faculty"],[grads.length+ug.length,"students"],[pubs.length,"publications"],[projects.length,"funded projects"]].map(s=>`<div><strong>${s[0]}</strong><span>${s[1]}</span></div>`).join("");
+$("stats").innerHTML=[[faculty.length,"faculty members"],[grads.length+ug.length,"students"],[pubs.length,"publications"],[projects.length,"funded projects"]].map(s=>`<div><strong>${s[0]}</strong><span>${s[1]}</span></div>`).join("");
 }
 </script>
 </body>
